@@ -11,3 +11,7 @@
 .text-pre {
   white-space: pre-line;
 }
+.post-img {
+  height: 180px;
+  object-fit: cover;
+}

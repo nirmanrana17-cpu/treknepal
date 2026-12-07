@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Travel Blog | TrekNepal{% endblock %}
+{% block meta_description %}Trekking tips, route guides and travel stories from Nepal.{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Travel blog</h1>
+
+<div class="row g-2 mb-4">
+  <div class="col-12 col-md-6">
+    <input type="search" id="search" class="form-control" placeholder="Search posts...">
+  </div>
+  <div class="col-8 col-md-4">
+    <select id="category" class="form-select">
+      <option value="">All categories</option>
+    </select>
+  </div>
+  <div class="col-4 col-md-2">
+    <button id="reset" class="btn btn-outline-secondary w-100">Reset</button>
+  </div>
+</div>
+
+<div id="status"></div>
+<div id="post-grid" class="row g-4"></div>
+
+<nav class="mt-4"><ul id="pagination" class="pagination justify-content-center"></ul></nav>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/blog.js' %}"></script>
+{% endblock %}

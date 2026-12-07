@@ -24,6 +24,7 @@ class PostSerializer(serializers.ModelSerializer):
     category = serializers.SlugRelatedField(
         slug_field="slug", queryset=Category.objects.all()
     )
+    category_name = serializers.CharField(source="category.name", read_only=True)
     related_trek = serializers.SlugRelatedField(
         slug_field="slug", queryset=Trek.objects.all(),
         required=False, allow_null=True,
@@ -34,7 +35,7 @@ class PostSerializer(serializers.ModelSerializer):
         model = Post
         fields = [
             "title", "slug", "excerpt", "body", "cover_image", "status",
-            "published_at", "tags", "category", "author", "related_trek",
-            "comment_count",
+            "published_at", "tags", "category", "category_name", "author",
+            "related_trek", "comment_count",
         ]
         read_only_fields = ["slug", "published_at"]
