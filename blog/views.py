@@ -12,11 +12,11 @@ from .serializers import CategorySerializer, PostSerializer, CommentSerializer
 
 class PostFilter(django_filters.FilterSet):
     category = django_filters.CharFilter(field_name="category__slug")
+    related_trek = django_filters.CharFilter(field_name="related_trek__slug")
 
     class Meta:
         model = Post
-        fields = ["category"]
-
+        fields = ["category", "related_trek"]
 
 class PostViewSet(viewsets.ModelViewSet):
     serializer_class = PostSerializer

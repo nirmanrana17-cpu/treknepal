@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Trekking Routes in Nepal | TrekNepal{% endblock %}
+{% block meta_description %}Browse Nepal trekking routes by region and difficulty, with ratings and reviews.{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Trekking routes</h1>
+
+<div class="row g-2 mb-4">
+  <div class="col-12 col-md-4">
+    <input type="search" id="search" class="form-control" placeholder="Search treks...">
+  </div>
+  <div class="col-6 col-md-2">
+    <select id="region" class="form-select"><option value="">All regions</option></select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select id="difficulty" class="form-select">
+      <option value="">Any difficulty</option>
+      <option value="easy">Easy</option>
+      <option value="moderate">Moderate</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+  <div class="col-8 col-md-3">
+    <select id="ordering" class="form-select">
+      <option value="">Sort: A to Z</option>
+      <option value="-average_rating">Top rated</option>
+      <option value="duration_days">Shortest first</option>
+      <option value="-max_altitude_m">Highest first</option>
+    </select>
+  </div>
+  <div class="col-4 col-md-1">
+    <button id="reset" class="btn btn-outline-secondary w-100">Reset</button>
+  </div>
+</div>
+
+<div id="status"></div>
+<div id="trek-grid" class="row g-4"></div>
+
+<nav class="mt-4"><ul id="pagination" class="pagination justify-content-center"></ul></nav>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/treks.js' %}"></script>
+{% endblock %}
