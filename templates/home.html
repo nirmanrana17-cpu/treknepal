@@ -1,10 +1,35 @@
 {% extends "base.html" %}
 {% block title %}TrekNepal | Trek Guide and Travel Blog{% endblock %}
+{% block meta_description %}Discover Nepal trekking routes, read honest reviews and get travel tips from TrekNepal.{% endblock %}
 
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3">
+<div class="p-5 mb-5 bg-light rounded-3">
   <h1 class="display-5 fw-bold">Discover Nepal on foot</h1>
   <p class="lead">Trekking routes, honest reviews and travel tips.</p>
-  <a href="/treks/" class="btn btn-primary btn-lg">Browse treks</a>
+  <a href="/treks/" class="btn btn-primary btn-lg me-2">Browse treks</a>
+  <a href="/blog/" class="btn btn-outline-secondary btn-lg">Read the blog</a>
 </div>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 mb-0">Top-rated treks</h2>
+    <a href="/treks/?ordering=-average_rating">See all</a>
+  </div>
+  <div id="top-treks-status"></div>
+  <div id="top-treks" class="row g-4"></div>
+</section>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 mb-0">Latest from the blog</h2>
+    <a href="/blog/">See all</a>
+  </div>
+  <div id="latest-posts-status"></div>
+  <div id="latest-posts" class="row g-4"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/home.js' %}"></script>
 {% endblock %}
